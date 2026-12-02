@@ -1,0 +1,6 @@
+{
+  "name": "Sidhvin Hospital",
+  "description": "Official healthcare website and online appointment booking portal for Sidhvin Hospital (Old Manjunatha Hospital), DBM Road, Chikkaballapur, Karnataka.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

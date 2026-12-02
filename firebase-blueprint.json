@@ -1,0 +1,404 @@
+{
+  "entities": {
+    "HospitalSettings": {
+      "title": "HospitalSettings",
+      "description": "Public hospital configuration, contact details, operating hours, weekly holidays, and editable About Us content.",
+      "type": "object",
+      "properties": {
+        "hospitalName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "alternativeName": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "address": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "mapsUrl": { "type": "string", "minLength": 0, "maxLength": 400 },
+        "mapsRating": { "type": "string", "minLength": 1, "maxLength": 16 },
+        "mapsReviewCount": { "type": "integer" },
+        "operatingHours": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "whatsappNumber": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "emergencyPhone": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "email": { "type": "string", "minLength": 0, "maxLength": 160 },
+        "weeklyHolidays": { "type": "array", "description": "Weekday indices (0=Sun..6=Sat) when outpatient slots are closed." },
+        "slotDurationMinutes": { "type": "integer" },
+        "appointmentPolicy": { "type": "string", "minLength": 0, "maxLength": 1500 },
+        "aboutIntro": { "type": "string", "minLength": 0, "maxLength": 2000 },
+        "aboutHistory": { "type": "string", "minLength": 0, "maxLength": 2000 },
+        "mission": { "type": "string", "minLength": 0, "maxLength": 1500 },
+        "vision": { "type": "string", "minLength": 0, "maxLength": 1500 },
+        "medicalExpertise": { "type": "string", "minLength": 0, "maxLength": 2000 },
+        "carePhilosophy": { "type": "string", "minLength": 0, "maxLength": 1500 },
+        "infrastructure": { "type": "string", "minLength": 0, "maxLength": 2000 },
+        "heroImageUrl": { "type": "string", "minLength": 1, "maxLength": 500000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "hospitalName",
+        "alternativeName",
+        "address",
+        "mapsUrl",
+        "mapsRating",
+        "mapsReviewCount",
+        "operatingHours",
+        "phone",
+        "whatsappNumber",
+        "emergencyPhone",
+        "email",
+        "weeklyHolidays",
+        "slotDurationMinutes",
+        "appointmentPolicy",
+        "aboutIntro",
+        "aboutHistory",
+        "mission",
+        "vision",
+        "medicalExpertise",
+        "carePhilosophy",
+        "infrastructure",
+        "heroImageUrl",
+        "updatedAt"
+      ]
+    },
+    "Department": {
+      "title": "Department",
+      "description": "Hospital clinical department confirmed by management.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "iconName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "shortDescription": { "type": "string", "minLength": 0, "maxLength": 1000 },
+        "consultationInfo": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "isActive": { "type": "boolean" },
+        "displayOrder": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "name",
+        "slug",
+        "iconName",
+        "shortDescription",
+        "consultationInfo",
+        "isActive",
+        "displayOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Doctor": {
+      "title": "Doctor",
+      "description": "Text-only doctor profile (strictly no photograph fields) and weekly consultation schedule windows.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "departmentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "departmentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "qualification": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "specialization": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "experienceYears": { "type": "integer" },
+        "consultationFee": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "consultationTimings": { "type": "string", "minLength": 0, "maxLength": 200 },
+        "availabilityStatus": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 24,
+          "enum": ["Available", "By Appointment", "On Leave", "Unavailable"]
+        },
+        "isActive": { "type": "boolean" },
+        "schedules": { "type": "array", "description": "Up to 14 consultation schedule windows." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "departmentId",
+        "departmentName",
+        "fullName",
+        "qualification",
+        "specialization",
+        "consultationTimings",
+        "availabilityStatus",
+        "isActive",
+        "schedules",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SlotLock": {
+      "title": "SlotLock",
+      "description": "Non-PII atomic slot reservation record preventing double-booking.",
+      "type": "object",
+      "properties": {
+        "lockId": { "type": "string", "minLength": 6, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "doctorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "appointmentDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "appointmentSlot": { "type": "string", "minLength": 5, "maxLength": 5, "pattern": "^\\d{2}:\\d{2}$" },
+        "bookingCode": { "type": "string", "minLength": 4, "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": { "type": "string", "minLength": 4, "maxLength": 16, "enum": ["Active"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "lockId",
+        "doctorId",
+        "appointmentDate",
+        "appointmentSlot",
+        "bookingCode",
+        "status",
+        "createdAt"
+      ]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Patient appointment booking containing PII, readable only by verified hospital administrators.",
+      "type": "object",
+      "properties": {
+        "bookingCode": { "type": "string", "minLength": 4, "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "departmentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "departmentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "doctorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "doctorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "doctorQualification": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "appointmentDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "appointmentSlot": { "type": "string", "minLength": 5, "maxLength": 5, "pattern": "^\\d{2}:\\d{2}$" },
+        "appointmentSlotLabel": { "type": "string", "minLength": 4, "maxLength": 24 },
+        "appointmentType": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "enum": ["New Consultation", "Follow-up", "Health Checkup", "Specialist Opinion"]
+        },
+        "patientName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "patientMobile": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{10}$" },
+        "patientEmail": { "type": "string", "minLength": 0, "maxLength": 160 },
+        "patientAge": { "type": "integer" },
+        "additionalMessage": { "type": "string", "minLength": 0, "maxLength": 1000 },
+        "adminNotes": { "type": "string", "minLength": 0, "maxLength": 1000 },
+        "slotLockId": { "type": "string", "minLength": 6, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 20,
+          "enum": ["Pending", "Confirmed", "Rescheduled", "Completed", "Cancelled"]
+        },
+        "source": { "type": "string", "minLength": 4, "maxLength": 32, "enum": ["web_booking_form"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "bookingCode",
+        "departmentId",
+        "departmentName",
+        "doctorId",
+        "doctorName",
+        "doctorQualification",
+        "appointmentDate",
+        "appointmentSlot",
+        "appointmentSlotLabel",
+        "appointmentType",
+        "patientName",
+        "patientMobile",
+        "slotLockId",
+        "status",
+        "source",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AppointmentStatus": {
+      "title": "AppointmentStatus",
+      "description": "Non-PII status lookup record verified by SHA-256(bookingCode:mobile).",
+      "type": "object",
+      "properties": {
+        "bookingCode": { "type": "string", "minLength": 4, "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "verificationHash": { "type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[a-f0-9]{64}$" },
+        "patientMaskedName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "departmentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "doctorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "doctorQualification": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "appointmentDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "appointmentSlot": { "type": "string", "minLength": 5, "maxLength": 5, "pattern": "^\\d{2}:\\d{2}$" },
+        "appointmentSlotLabel": { "type": "string", "minLength": 4, "maxLength": 24 },
+        "appointmentType": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "enum": ["New Consultation", "Follow-up", "Health Checkup", "Specialist Opinion"]
+        },
+        "status": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 20,
+          "enum": ["Pending", "Confirmed", "Rescheduled", "Completed", "Cancelled"]
+        },
+        "adminNotes": { "type": "string", "minLength": 0, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "bookingCode",
+        "verificationHash",
+        "patientMaskedName",
+        "departmentName",
+        "doctorName",
+        "doctorQualification",
+        "appointmentDate",
+        "appointmentSlot",
+        "appointmentSlotLabel",
+        "appointmentType",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "Hospital facility photograph (exterior, reception, interior, care areas; never doctor photos).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "imageUrl": { "type": "string", "minLength": 1, "maxLength": 500000 },
+        "caption": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "isHero": { "type": "boolean" },
+        "isActive": { "type": "boolean" },
+        "displayOrder": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "title",
+        "category",
+        "imageUrl",
+        "caption",
+        "isHero",
+        "isActive",
+        "displayOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Enquiry": {
+      "title": "Enquiry",
+      "description": "Patient contact enquiry containing PII, readable only by verified hospital administrators.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "mobile": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{10}$" },
+        "email": { "type": "string", "minLength": 0, "maxLength": 160 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 1500 },
+        "status": { "type": "string", "minLength": 4, "maxLength": 20, "enum": ["unread", "reviewed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "mobile", "message", "status", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Admin dashboard notification generated atomically with appointment or enquiry submissions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "bookingCode": { "type": "string", "minLength": 0, "maxLength": 32 },
+        "enquiryId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "recipientType": { "type": "string", "minLength": 4, "maxLength": 16, "enum": ["admin"] },
+        "channel": { "type": "string", "minLength": 4, "maxLength": 32, "enum": ["in_app", "contact_enquiry"] },
+        "recipientContact": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "deliveryStatus": { "type": "string", "minLength": 2, "maxLength": 40, "enum": ["recorded"] },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "recipientType",
+        "channel",
+        "recipientContact",
+        "title",
+        "message",
+        "deliveryStatus",
+        "isRead",
+        "createdAt"
+      ]
+    },
+    "AdminProfile": {
+      "title": "AdminProfile",
+      "description": "Verified hospital administrator profile keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 6, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "minLength": 4, "maxLength": 20, "enum": ["super_admin", "admin", "staff"] },
+        "isActive": { "type": "boolean" },
+        "inviteId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "name", "role", "isActive", "createdAt", "updatedAt"]
+    },
+    "AdminInvite": {
+      "title": "AdminInvite",
+      "description": "Pre-authorized staff email invite created by a Super Admin.",
+      "type": "object",
+      "properties": {
+        "inviteId": { "type": "string", "minLength": 6, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "minLength": 4, "maxLength": 20, "enum": ["super_admin", "admin", "staff"] },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["inviteId", "email", "name", "role", "isActive", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/HospitalSettings" },
+      "description": "Public hospital settings document (id='hospital')."
+    },
+    "/departments/{departmentId}": {
+      "schema": { "$ref": "#/entities/Department" },
+      "description": "Active clinical departments displayed on the public website and booking flow."
+    },
+    "/doctors/{doctorId}": {
+      "schema": { "$ref": "#/entities/Doctor" },
+      "description": "Text-only doctor profiles and weekly consultation schedules."
+    },
+    "/slotLocks/{lockId}": {
+      "schema": { "$ref": "#/entities/SlotLock" },
+      "description": "Atomic non-PII slot reservation locks preventing double-booking."
+    },
+    "/appointments/{bookingCode}": {
+      "schema": { "$ref": "#/entities/Appointment" },
+      "description": "PII-protected patient appointment bookings created atomically with slotLocks and appointmentStatus."
+    },
+    "/appointmentStatus/{bookingCode}": {
+      "schema": { "$ref": "#/entities/AppointmentStatus" },
+      "description": "Non-PII status lookup keyed by bookingCode and SHA-256 verificationHash."
+    },
+    "/gallery/{itemId}": {
+      "schema": { "$ref": "#/entities/GalleryItem" },
+      "description": "Hospital facility gallery photographs."
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/Enquiry" },
+      "description": "PII-protected patient contact enquiries."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "Admin alerts created atomically alongside appointments or enquiries."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminProfile" },
+      "description": "Authorized hospital administrators keyed by Firebase Auth UID."
+    },
+    "/adminInvites/{inviteId}": {
+      "schema": { "$ref": "#/entities/AdminInvite" },
+      "description": "Pre-authorized admin invitations keyed by email SHA-256 hash."
+    }
+  }
+}
